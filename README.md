@@ -8,10 +8,6 @@ This repository documents my learning, planned experiments and progress. It is n
 
 ## Live learning notebook
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/12ZAGqIlBMY9W5NB-0oFf-Lh08cRxpU2v?usp=sharing)
-
-[Open my live Google Colab notebook](https://colab.research.google.com/drive/12ZAGqIlBMY9W5NB-0oFf-Lh08cRxpU2v?usp=sharing) — a continuously updated workspace for notes, exercises and Qiskit experiments. Visitors can follow the same notebook as I make progress; access is managed in Google Drive.
-
 [Learning log](learning-log.md) — milestones and progress recorded in this repository.
 
 ## Starting point
