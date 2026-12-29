@@ -13,7 +13,7 @@ This repository documents my learning, planned experiments and progress. It is n
 ## Starting point
 
 - [x] Ran my first single-qubit Hadamard circuit in Qiskit
-- [ ] Complete my first quantum computing project
+- [x] Complete my first quantum computing project
 
 ## 2027 roadmap
 
