@@ -1,14 +1,27 @@
 from qiskit import QuantumCircuit
-qc =  QuantumCircuit(2) # creating a circuit to 2 quits which are "0" before applying any gate!
-qc.h(1) #hadamard gate to 1nd qbit
-qc.h(0) #hadamard gate to 1nd qbit
-qc.measure_all()
-print(qc)
-  #----------------------------------#
-from qiskit.primitives import StatevectorSampler
-qc.measure_all()
-sampler = StatevectorSampler() # sampler si a varible and we are using class StatevectorSampler from mod qiskit 
-result = sampler.run([qc],shots=10000000).result() # whiling running we'll pass the with run and  the qc variable and shoots like number of times to  run 
-print(result[0].data.meas.get_counts())
+from qiskit.visualization import plot_histogram
+from qiskit_aer import AerSimulator
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit.primitives import BackendSamplerV2
+import matplotlib.pyplot as plt
 
-# output is {'01': 2500711, '11': 2498270, '00': 2498135, '10': 2502884} values may chng
+# 1. Build the Bell circuit
+bell = QuantumCircuit(2)
+bell.h(0)          # qubit 0 into superposition
+bell.cx(0, 1)      # CNOT: entangles qubit 1 with qubit 0
+bell.measure_all() # measure both qubits
+print(bell.draw())
+
+# 2. Helper: run a circuit and return counts
+def run_circuit_and_get_counts(circuit, backend, shots=1000):
+    pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+    isa_circuit = pm.run(circuit)
+    sampler = BackendSamplerV2(backend=backend)
+    job = sampler.run([isa_circuit], shots=shots)
+    result = job.result()
+    return result[0].data.meas.get_counts()
+
+# 3. Run on the local simulator (free, no token)
+backend = AerSimulator()
+counts = run_circuit_and_get_counts(bell, backend, shots=1000)
+print(counts)
