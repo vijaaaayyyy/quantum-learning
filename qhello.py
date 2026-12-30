@@ -6,14 +6,15 @@ from qiskit.primitives import BackendSamplerV2
 import matplotlib.pyplot as plt
 
 # 1. Build the Bell circuit
-bell = QuantumCircuit(2)
+bell = QuantumCircuit(20)
 bell.h(0)          # qubit 0 into superposition
-bell.cx(0, 1)      # CNOT: entangles qubit 1 with qubit 0
-bell.measure_all() # measure both qubits
+bell.cx(0, 1)  
+bell.cx(1,2)    # CNOT: entangles qubit 1 with qubit 0
+bell.measure_all() # measure all qubits
 print(bell.draw())
 
 # 2. Helper: run a circuit and return counts
-def run_circuit_and_get_counts(circuit, backend, shots=1000):
+def run_circuit_and_get_counts(circuit, backend, shots):
     pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
     isa_circuit = pm.run(circuit)
     sampler = BackendSamplerV2(backend=backend)
@@ -23,5 +24,6 @@ def run_circuit_and_get_counts(circuit, backend, shots=1000):
 
 # 3. Run on the local simulator (free, no token)
 backend = AerSimulator()
-counts = run_circuit_and_get_counts(bell, backend, shots=1000)
+counts = run_circuit_and_get_counts(bell, backend, shots=100)
 print(counts)
+# output {'11': 509, '00': 491}
